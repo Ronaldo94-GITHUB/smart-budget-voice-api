@@ -1,0 +1,13 @@
+target
+.git
+.env
+.env.*
+!.env.example
+.phase6-backup-*
+*.log
+*.wav
+voice-command-result.json
+voice-command-debug.json
+transcription-result.json
+.idea
+.vscode

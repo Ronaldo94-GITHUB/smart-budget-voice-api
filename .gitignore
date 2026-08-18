@@ -1,0 +1,20 @@
+target/
+.env
+*.log
+.vscode/
+.idea/
+*.iml
+
+### Maven ###
+.mvn/timing.properties
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+.phase6-backup-*
+*.wav
+voice-command-result.json
+voice-command-debug.json
+transcription-result.json
+phase6-smart-budget.ps1

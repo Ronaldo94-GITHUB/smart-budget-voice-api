@@ -1,0 +1,49 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: smart-budget-postgres
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartbudget}
+      POSTGRES_USER: ${POSTGRES_USER:-smartbudget}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartbudget_dev}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - smart-budget-postgres-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-smartbudget} -d ${POSTGRES_DB:-smartbudget}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+
+    container_name: smart-budget-voice-api
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-smartbudget}
+      DATABASE_USERNAME: ${POSTGRES_USER:-smartbudget}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-smartbudget_dev}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+    ports:
+      - "8080:8080"
+
+volumes:
+  smart-budget-postgres-data:
